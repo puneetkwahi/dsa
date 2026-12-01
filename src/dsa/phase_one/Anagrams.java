@@ -9,12 +9,17 @@ public class Anagrams {
 
     //group anagrams
     ["eat", "tea", "tan", "ate", "nat", "bat"]
+
+    Input: s = "anagram", t = "nagaram" → true
+Input: s = "rat", t = "car"       → false
      */
     public static void main(String[] args) {
         String[] strArr = {"eat", "tea", "tan", "ate", "nat", "bat"};
         System.out.println(Arrays.deepToString(groupAnagrams(strArr)));
         System.out.println("--------------");
         System.out.println(Arrays.deepToString(optimizedGroupAnagrams(strArr)));
+
+
     }
 
     public static boolean validAnagram(String str1, String str2) {
