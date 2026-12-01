@@ -8,8 +8,20 @@ import java.util.Map;
 public class MaximumSubArray {
     public static void main(String[] args) {
         int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
-       // bruteForceMaxSubArray(arr);
-        optimizedKadane(arr);
+        // bruteForceMaxSubArray(arr);
+        //  optimizedKadane(arr);
+        System.out.println(optimizedKadane2(arr));
+    }
+
+    static int optimizedKadane2(int[] arr) {
+
+        int maxSum = arr[0];
+        int currentSum = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            currentSum = Math.max(arr[i], currentSum + arr[i]);
+            maxSum = Math.max(maxSum, currentSum);
+        }
+        return maxSum;
     }
 
     static void bruteForceMaxSubArray(int[] arr) {
@@ -62,7 +74,7 @@ public class MaximumSubArray {
         int currentSum = 0;
         for (int i = 0; i < arr.length; i++) {
             currentSum = currentSum + arr[i];
-            if(currentSum > maxSum) {
+            if (currentSum > maxSum) {
                 maxSum = currentSum;
             }
 
