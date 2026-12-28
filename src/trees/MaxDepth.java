@@ -20,6 +20,23 @@ class MaxDepth {
         return 1 + Math.max(left, right);
     }
 
+    static int maxDepth = 0;
+
+    static int maxDepth2(MaxDepth root, int len) {
+
+
+        if (root == null) {
+            return 0;
+        }
+        len++;
+
+        maxDepth = Math.max(maxDepth, len);
+        maxDepth2(root.left, len);
+        maxDepth2(root.right, len);
+
+        return maxDepth;
+    }
+
     static MaxDepth buildTree(Integer[] arr) {
         if (arr.length == 0 || arr[0] == null) return null;
         MaxDepth root = new MaxDepth(arr[0]);
@@ -45,5 +62,6 @@ class MaxDepth {
     public static void main(String[] args) {
         MaxDepth root = buildTree(new Integer[]{3, 9, 20, null, null, 15, 7});
         System.out.println("Max Depth: " + maxDepth(root));
+        System.out.println("Max Depth: " + maxDepth2(root, 0));
     }
 }
