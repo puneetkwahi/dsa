@@ -62,13 +62,10 @@ public class ThreeSum {
                     j++;
                     k--;
                 }
-                // return new int[]{arr[i], arr[j], arr[k]};
-
                 else if (two + three < needed)
                     j++;
                 else
                     k--;
-
             }
             i++;
             j = i + 1;
